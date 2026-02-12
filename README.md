@@ -94,13 +94,20 @@ The implementation bridges ADK Go's `model.LLM` interface with the OpenAI API:
 
 ## Example with LiteLLM
 
-This example uses a LiteLLM proxy at `http://ms-autopilot-llm-proxy.ms.qa/v1` to access the `gemini-2.5-pro` model. LiteLLM provides a unified OpenAI-compatible interface to 100+ LLMs from different providers.
+This example can be used with a LiteLLM proxy to access various models. LiteLLM provides a unified OpenAI-compatible interface to 100+ LLMs from different providers.
 
-```go
-m := openai.NewModel("gemini-2.5-pro")
+```bash
+# Configure your LiteLLM endpoint
+export OPENAI_BASE_URL="http://your-litellm-server:8000/v1"
+export OPENAI_API_KEY="your-api-key"
 ```
 
-The model name is passed directly to the LiteLLM proxy, which routes it to the appropriate backend (Google AI, Vertex AI, etc.).
+```go
+// Use any model supported by your LiteLLM instance
+m := openai.NewModel("gemini-2.5-pro")  // or gpt-4, claude-3, etc.
+```
+
+The model name is passed to the LiteLLM proxy, which routes it to the appropriate backend (Google AI, OpenAI, Anthropic, etc.).
 
 ## Limitations
 
